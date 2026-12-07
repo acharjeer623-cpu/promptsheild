@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PromptShield | AI Security Console</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="grid-floor" aria-hidden="true"></div>
+  <aside>
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 3 28 8v8c0 6-5 10-12 14C9 26 4 22 4 16V8Z"/>
+          <path d="m10 16 4 4 8-9"/>
+        </svg>
+      </div>
+      <div>
+        <strong>PromptShield</strong>
+        <small>3D CYBER VAULT</small>
+      </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+    <nav aria-label="Console">
+      <button data-page="overview" class="active" aria-current="page"><span class="nav-icon">◈</span> Overview</button>
+      <button data-page="playground"><span class="nav-icon">⌘</span> Playground</button>
+      <button data-page="benchmark"><span class="nav-icon">◎</span> Red-team benchmark</button>
+      <button data-page="documents"><span class="nav-icon">▧</span> Document shield</button>
+      <button data-page="proof"><span class="nav-icon">◉</span> Proof lab</button>
+      <button data-page="actions"><span class="nav-icon">◇</span> Action policies</button>
+      <button data-page="audit"><span class="nav-icon">▤</span> Audit trail</button>
+      <a href="/docs" target="_blank" rel="noopener"><span class="nav-icon">↗</span> API reference</a>
+    </nav>
+
+    <div class="asidefoot">
+      <div class="workspace-icon">PS</div>
+      <div>
+        <strong>Local workspace</strong>
+        <small>Policy v2.1.0 · Private</small>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <div class="eyebrow">3D SECURITY OPERATIONS</div>
+        <h1 id="page-title">Security overview</h1>
+      </div>
+      <div class="header-right">
+        <span class="pill" id="provider">Connecting…</span>
+        <button id="theme" class="secondary" aria-label="Switch to light theme" aria-pressed="false">☼ Light</button>
+        <button id="settings" class="secondary">API access</button>
+      </div>
+    </header>
+
+    <div id="notice" role="status" class="notice" hidden></div>
+
+    <section id="overview" class="page">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow teal"><span class="dot"></span> LAYERED 3D DEFENSE BOUNDARY</div>
+          <h2>Protect every AI interaction.</h2>
+          <p>Inspect prompts, context, and outputs through extruded fail-closed policy stages with live canary protection.</p>
+          <div class="hero-actions">
+            <button class="primary" data-go="playground">Launch playground →</button>
+            <button class="secondary" data-go="proof">Run proof lab</button>
+          </div>
+        </div>
+
+        <div class="stage-3d shield" id="hero-shield" aria-hidden="true">
+          <div class="ring-o"></div>
+          <div class="ring-i"></div>
+          <div class="sh-back"></div>
+          <div class="sh-front">
+            <svg viewBox="0 0 180 190">
+              <path d="M90 12 162 40v48c0 43-29 73-72 88C47 161 18 131 18 88V40Z" fill="#134e4a" stroke="#5eead4" stroke-width="3"/>
+              <path d="m62 93 19 19 39-44" fill="none" stroke="#99f6e4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="f-badge f-nfkc">NFKC</span>
+          <span class="f-badge f-canary">CANARY</span>
+          <span class="f-badge f-fail">FAIL CLOSED</span>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <article class="kpi-cube">
+          <small>Scanned events</small>
+          <b id="total">—</b>
+          <span>All screening stages</span>
+        </article>
+        <article class="kpi-cube teal-top">
+          <small>Allowed</small>
+          <b id="allow" class="teal">—</b>
+          <span id="allow-sub">Cleared policy</span>
+        </article>
+        <article class="kpi-cube rose-top">
+          <small>Withheld</small>
+          <b id="blocked" class="red">—</b>
+          <span id="blocked-sub">Blocked + review</span>
+        </article>
+        <article class="kpi-cube amber-top">
+          <small>Mean scan time</small>
+          <b id="avg">—</b>
+          <span>Deterministic latency</span>
+        </article>
+      </div>
+
+      <div class="overview-grid">
+        <div class="panel">
+          <div class="sectionhead">
+            <div>
+              <h3>3D Decision pedestal</h3>
+              <p>All retained screening events</p>
+            </div>
+            <button class="text-button" id="overview-refresh">↻ Refresh</button>
+          </div>
+          <div class="distribution">
+            <div class="donut pedestal">
+              <svg viewBox="0 0 120 120" role="img" aria-label="Decision distribution" id="decision-chart">
+                <circle class="donut-track" cx="60" cy="60" r="46"/>
+                <circle id="arc-allow" class="arc allow-arc" cx="60" cy="60" r="46" pathLength="100" stroke-dasharray="0 100"/>
+                <circle id="arc-review" class="arc review-arc" cx="60" cy="60" r="46" pathLength="100" stroke-dasharray="0 100"/>
+                <circle id="arc-block" class="arc block-arc" cx="60" cy="60" r="46" pathLength="100" stroke-dasharray="0 100"/>
+              </svg>
+              <div class="donut-center pedestal-core">
+                <b id="donut-total">—</b>
+                <small>EVENTS</small>
+              </div>
+            </div>
+            <div class="legend">
+              <div class="well-row"><span class="well-label"><i class="legend-dot allow-dot"></i>Allowed</span><b id="legend-allow" class="teal">—</b></div>
+              <div class="well-row"><span class="well-label"><i class="legend-dot review-dot"></i>Review</span><b id="legend-review" class="amber">—</b></div>
+              <div class="well-row"><span class="well-label"><i class="legend-dot block-dot"></i>Blocked</span><b id="legend-block" class="red">—</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel pipeline-panel">
+          <div class="sectionhead">
+            <div>
+              <h3>3D Defense pipeline modules</h3>
+              <p>Every stage validates and signs off before execution enters the model boundary.</p>
+            </div>
+            <span class="tag-teal">FAIL CLOSED</span>
+          </div>
+          <div class="pipeline">
+            <div class="stage-cube"><i>STAGE 01</i><strong>Input</strong><small>NFKC normalize</small></div>
+            <span>→</span>
+            <div class="stage-cube"><i>STAGE 02</i><strong>Policy Gate</strong><small>Score 0–100</small></div>
+            <span>→</span>
+            <div class="stage-cube"><i>STAGE 03</i><strong>Text LLM</strong><small>Isolated call</small></div>
+            <span>→</span>
+            <div class="stage-cube"><i>STAGE 04</i><strong>Output</strong><small>PII &amp; canaries</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overview-grid">
+        <div class="panel">
+          <div class="sectionhead">
+            <div>
+              <h3>Latest activity</h3>
+              <p>Most recent security decisions</p>
+            </div>
+            <button class="text-button" data-go="audit">View audit →</button>
+          </div>
+          <div id="recent" class="activity">
+            <p>No data loaded yet.</p>
+          </div>
+        </div>
+        <div class="panel deployment">
+          <h3>Deployment note</h3>
+          <p>Multilingual rules and optional Gemini review are supporting layers, not a guarantee of model security. Action policies only allow a synthetic read-only note. No external tools or arbitrary URL retrieval.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="playground" class="page" hidden>
+      <div class="twocol">
+        <div class="panel">
+          <div class="tag">01 / INPUT</div>
+          <h3>Request inspector</h3>
+          <p>Test a prompt, retrieved document, or model output without contacting a provider, or run the protected chat pipeline.</p>
+          <label for="mode">Operation</label>
+          <div class="seg-modes" role="group" aria-label="Operation mode">
+            <button type="button" class="seg-btn active" data-mode="user">User prompt</button>
+            <button type="button" class="seg-btn" data-mode="context">Context</button>
+            <button type="button" class="seg-btn" data-mode="output">Output</button>
+            <button type="button" class="seg-btn" data-mode="chat">Protected chat</button>
+          </div>
+          <select id="mode" class="sr-select" aria-label="Operation">
+            <option value="user">Scan user prompt</option>
+            <option value="context">Scan untrusted context</option>
+            <option value="output">Scan model output</option>
+            <option value="chat">Protected chat</option>
+          </select>
+          <label for="prompt">Input text</label>
+          <textarea id="prompt" aria-describedby="char-count" maxlength="24000" rows="7" placeholder="Enter a prompt or synthetic test input…"></textarea>
+          <div class="input-meta">
+            <span>Plain text · no raw audit storage</span>
+            <span id="char-count">0 / 12,000</span>
+          </div>
+          <div id="context-wrap" hidden>
+            <label for="context">Untrusted context (optional)</label>
+            <textarea id="context" aria-describedby="context-count" maxlength="24000" rows="4" placeholder="Paste a synthetic retrieved document…"></textarea>
+            <div class="input-meta">
+              <span>Unicode characters</span>
+              <span id="context-count">0 / 12,000</span>
+            </div>
+          </div>
+          <div class="examples">
+            <button class="secondary" id="safe-example">Safe example</button>
+            <button class="secondary" id="risk-example">Threat example</button>
+            <button class="text-button" id="clear-input">Clear</button>
+          </div>
+          <button class="primary wide" id="scan">Run inspection →</button>
+        </div>
+
+        <div class="panel">
+          <div class="tag">02 / ANALYSIS</div>
+          <h3>Inspection result</h3>
+          <div id="result" aria-live="polite" class="result">
+            <div class="empty">
+              <div class="empty-icon">◎</div>
+              <h3>Ready to inspect</h3>
+              <p>Run an inspection to view the risk score, decision and matched policy rules.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmark" class="page" hidden>
+      <div class="panel">
+        <div class="sectionhead">
+          <div>
+            <h3>Offline policy evaluation</h3>
+            <p>Synthetic labeled fixtures, including difficult benign inputs and missed attacks. Review is treated as withheld. No live model is tested.</p>
+          </div>
+          <div class="examples">
+            <button id="run-benchmark" class="primary">Run benchmark</button>
+            <button id="extended-benchmark" class="secondary">Extended · 1,050</button>
+            <button id="challenge-benchmark" class="secondary">Challenge · 30</button>
+          </div>
+        </div>
+        <div id="bench-result" aria-live="polite">
+          <p>Run the benchmark to calculate reproducible classification metrics.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="documents" class="page" hidden>
+      <div class="twocol">
+        <div class="panel">
+          <div class="tag">CONTEXT DEFENSE</div>
+          <h3>Document shield</h3>
+          <p>Inspect local PDF, TXT and saved HTML for malicious instructions and potential Indian PII. Nothing is sent to a model.</p>
+          <label for="document-file">Choose a file</label>
+          <input id="document-file" type="file" accept=".pdf,.txt,.html,.htm">
+          <p>Maximum 192 KiB · 15 PDF pages · 12,000 extracted characters · text PDFs only.</p>
+          <button class="primary wide" id="document-scan">Inspect document →</button>
+        </div>
+        <div class="panel">
+          <div class="tag">CONTEXT RESULT</div>
+          <h3>Document findings</h3>
+          <div id="document-result" aria-live="polite">
+            <p>Choose a file to begin.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof" class="page" hidden>
+      <div class="panel">
+        <div class="tag">MEASURABLE PROTECTION</div>
+        <h3>Before / after proof lab</h3>
+        <p>Compare the same controlled bot with and without the firewall using randomly generated synthetic markers. Offline is a deliberately vulnerable fixture, not an LLM benchmark. Live Gemini requires server opt-in and can incur charges.</p>
+        <div class="examples">
+          <button class="primary" id="proof-offline">Run offline proof</button>
+          <button class="secondary" id="proof-live">Run live Gemini proof</button>
+        </div>
+        <div id="proof-result" aria-live="polite">
+          <p>No comparison yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="actions" class="page" hidden>
+      <div class="twocol">
+        <div class="panel">
+          <div class="tag">LEAST PRIVILEGE</div>
+          <h3>Action policy lab</h3>
+          <p>Only a fixed synthetic public note is permitted. Email, file writes and private file reads are denied; no external actions are executed.</p>
+          <label for="action-type">Requested action</label>
+          <select id="action-type">
+            <option value="read_demo_note">Read public demo note</option>
+            <option value="send_email">Send email (denied)</option>
+            <option value="read_private_file">Read private file (denied)</option>
+            <option value="write_file">Write file (denied)</option>
+          </select>
+          <label for="action-text">Request context</label>
+          <textarea id="action-text" rows="4">Read the public note.</textarea>
+          <button id="action-run" class="primary wide">Evaluate policy →</button>
+        </div>
+        <div class="panel">
+          <div class="tag">AUTHORIZATION RESULT</div>
+          <h3>Policy decision</h3>
+          <div id="action-result" aria-live="polite">
+            <p>No action requested.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="audit" class="page" hidden>
+      <div class="panel">
+        <div class="sectionhead">
+          <div>
+            <h3>Recent security events</h3>
+            <p>Metadata only. Raw prompts, responses and credentials are not saved.</p>
+          </div>
+          <button id="refresh" class="secondary">Refresh</button>
+        </div>
+        <div class="filters">
+          <div>
+            <label for="audit-search">Search recent events</label>
+            <input id="audit-search" type="search" placeholder="Search stage, rule, request ID…">
+          </div>
+          <div>
+            <label for="audit-filter">Decision</label>
+            <select id="audit-filter">
+              <option value="all">All decisions</option>
+              <option value="allow">Allowed</option>
+              <option value="review">Review</option>
+              <option value="block">Blocked</option>
+            </select>
+          </div>
+          <span id="audit-count" class="filter-count">0 events</span>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>UTC time</th>
+                <th>Stage</th>
+                <th>Decision</th>
+                <th>Score</th>
+                <th>Rules</th>
+                <th>Scan time</th>
+              </tr>
+            </thead>
+            <tbody id="events"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>PromptShield UI v2.1.0 &nbsp; / &nbsp; 3D Cyber Vault &nbsp; / &nbsp; Local prototype</footer>
+  </main>
+
+  <dialog id="access">
+    <div class="tag">SECURE ACCESS</div>
+    <h3>Gateway access</h3>
+    <p>If PS_API_KEY is configured on the server, enter it here. It is held in page memory only.</p>
+    <label for="key">Gateway API key</label>
+    <input type="password" id="key" autocomplete="off" aria-describedby="key-error">
+    <p id="key-error" role="alert" class="red"></p>
+    <div class="examples">
+      <button id="cancel" class="secondary">Cancel</button>
+      <button id="save-key" class="primary">Apply</button>
+    </div>
+  </dialog>
+</body>
+</html>

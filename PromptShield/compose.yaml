@@ -1,0 +1,16 @@
+services:
+  promptshield:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      PS_PROVIDER: ${PS_PROVIDER:-demo}
+      PS_API_KEY: ${PS_API_KEY:?Set a strong PS_API_KEY in .env before running Docker Compose}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      PS_JUDGE: ${PS_JUDGE:-0}
+      PS_LIVE_PROOF: ${PS_LIVE_PROOF:-0}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+    volumes:
+      - audit:/app/data
+volumes:
+  audit:
